@@ -1,0 +1,38 @@
+import { LoginForm } from '@/components/auth/LoginForm'
+import Link from 'next/link'
+import { Package } from 'lucide-react'
+
+export default function LoginPage() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-50 to-white px-4">
+      <div className="w-full max-w-md space-y-8">
+        {/* Logo and Title */}
+        <div className="text-center">
+          <Link href="/" className="inline-flex items-center gap-2 mb-8">
+            <Package className="w-8 h-8 text-indigo-600" />
+            <span className="font-bold text-2xl text-gray-900">Moriva</span>
+          </Link>
+          <h2 className="text-3xl font-bold text-gray-900">Bem-vindo de volta</h2>
+          <p className="mt-2 text-gray-600">
+            Faça login para acessar sua conta
+          </p>
+        </div>
+
+        {/* Login Form */}
+        <LoginForm />
+
+        {/* Footer */}
+        <div className="text-center text-sm">
+          <span className="text-gray-600">Não tem uma conta? </span>
+          <Link
+            href="/auth/register"
+            className="font-medium text-indigo-600 hover:text-indigo-500"
+          >
+            Cadastre-se grátis
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
+
